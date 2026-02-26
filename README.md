@@ -50,3 +50,44 @@ Portal digital académico para la gestión integral de citas y bienestar emocion
 
 ![Diagrama de Dominio v1](docs/diagrama-dominio-v1.png)  
 *Diagrama inicial del modelo de dominio – versión 1. Centrado en la relación Estudiante-Cita-Psicólogo.*
+
+classDiagram
+    direction LR
+    
+    class Estudiante {
+        +int estudiante_id
+        +String nombre
+        +String apellido
+        +Date fecha_nacimiento
+        +String telefono
+        +String email
+        +String direccion
+    }
+
+    class Psicologo {
+        +int psicologo_id
+        +String nombre
+        +String apellido
+        +String especialidad
+        +String licencia
+        +String telefono
+        +String email
+    }
+
+    class Cita {
+        +int cita_id
+        +Date fecha_cita
+        +Time hora_cita
+        +int estudiante_id
+        +int psicologo_id
+        +int estado_cita_id
+    }
+
+    class EstadoCita {
+        +int estado_id
+        +String estado
+    }
+
+    Estudiante "1" -- "*" Cita : agenda
+    Psicologo "1" -- "*" Cita : atiende
+    EstadoCita "1" -- "*" Cita : clasifica
